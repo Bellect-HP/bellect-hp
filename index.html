@@ -256,6 +256,10 @@
   .feature{ display:grid; grid-template-columns:400px minmax(0,1fr); gap:80px; align-items:center; }
   @media (max-width:860px){ .feature{ grid-template-columns:1fr; gap:20px; } }
   @media (max-width:640px){ .biz-head{ margin-bottom:28px; } }
+  .feature + .feature{ margin-top:72px; }
+  @media (min-width:861px){ .feature--rev{ grid-template-columns:minmax(0,1fr) 400px; } .feature--rev .feature-media{ order:2; } }
+  @media (max-width:640px){ .feature + .feature{ margin-top:48px; } }
+  .feature-media img.rounded{ border-radius:14px; }
   .feature-media img{ width:100%; height:auto; max-width:400px; margin:0; }
   @media (max-width:640px){ .feature-media img{ max-width:80%; margin:0 auto; } }
   .feature-media--icon{ aspect-ratio:4/3; background:var(--gold-wash); display:flex; align-items:center; justify-content:center; }
@@ -380,6 +384,18 @@ const CONTENT = {
     photoAlt: "GENEUS DNA検査キット（犬用・人用）"
   },
 
+  // 2つ目の事業（写真付きの枠。写真は右側に表示）
+  featured2: {
+    tag: "INUBTI",
+    badge: "犬の16タイプ鑑定",
+    headingHtml: "うちの子は、勇者？それとも魔王？<br>愛犬の性格を、16の役で。",
+    body: "愛犬の性格を、イヌビティア王国に暮らす16の役にたとえて楽しく知る鑑定サービスです。12の質問に答える無料の鑑定と、GENEUSの犬用DNA検査の結果から生まれ持った素質を見る鑑定があります。",
+    buttonLabel: "INUBTIを見る",
+    link: "https://inubti.jp/",
+    photo: "images/inubti.webp",
+    photoAlt: "INUBTI 犬の16タイプ鑑定のキャラクター"
+  },
+
   // 今後の展開（リンクなし・1行ずつ）
   upcoming: [
     { name: "Bellect Pet", desc: "犬用おやつ", status: "準備中" },
@@ -477,6 +493,7 @@ const CONTENT = {
       <h2 id="businessHeading"></h2>
     </div>
     <div class="feature reveal" id="bizFeature"></div>
+    <div class="feature feature--rev reveal" id="bizFeature2"></div>
     <div class="upcoming reveal">
       <span class="eyebrow">今後の展開</span>
       <ul class="upcoming-list" id="bizUpcoming"></ul>
@@ -524,11 +541,11 @@ const CONTENT = {
 
   document.getElementById('businessHeading').textContent = CONTENT.businessHeading;
 
-  const F = CONTENT.featured;
-  document.getElementById('bizFeature').innerHTML = `
+  const renderFeature = (id, F, imgClass) => {
+  document.getElementById(id).innerHTML = `
     <div class="feature-media">
       ${F.photo
-        ? `<img src="${F.photo}" alt="${F.photoAlt}">`
+        ? `<img src="${F.photo}" alt="${F.photoAlt}"${imgClass ? ` class="${imgClass}"` : ''}>`
         : `<div class="feature-media--icon"><img src="${ICON_IMAGES.dna || ''}" alt="${F.tag}"></div>`}
     </div>
     <div class="feature-body">
@@ -539,6 +556,9 @@ const CONTENT = {
       <a class="cta-btn" href="${F.link}" target="_blank" rel="noopener">${F.buttonLabel}</a>
     </div>
   `;
+  };
+  renderFeature('bizFeature', CONTENT.featured);
+  if (CONTENT.featured2) renderFeature('bizFeature2', CONTENT.featured2, 'rounded');
 
   document.getElementById('bizUpcoming').innerHTML = CONTENT.upcoming.map(u => `
     <li><span class="up-name">${u.name}</span><span class="up-desc">${u.desc}</span><span class="up-status">${u.status}</span></li>
